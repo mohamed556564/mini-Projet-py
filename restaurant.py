@@ -15,7 +15,7 @@ MENU = {
     5: ("Pizza Margherita", 700.0, "Pizzas"),
     6: ("Pizza Poulet", 800.0, "Pizzas"),
     7: ("Burger maison", 500.0, "Plats"),
-    8: ("Burger spécial", 650.0, "Desserts"),
+    8: ("Burger spécial", 650.0, "Plats"),
     9: ("Tiramisu", 400.0, "Desserts"),
     10: ("Salade de fruits", 300.0, "Desserts"),
     11: ("creme brûlée", 450.0, "Desserts"),
@@ -36,7 +36,7 @@ def display_menu():
             categories.append(category)
 
     for category in categories:
-        print(f"\n--- {category} ---")
+        print("\n" + "-" * 16 + f"{category:<8}" + "-" * 16 )
         for number, (name, price, cat) in MENU.items():
             if cat == category:
                 print(f"  {number}. {name:<22} {price:>7.2f} DA")
@@ -66,8 +66,6 @@ def add_item(order):
     # Si le plat est déjà commandé, on additionne les quantités
     order[number] = order.get(number, 0) + quantity
     print(f"  {quantity} x {MENU[number][0]} ajouté(s).")
-
-    
 
 
 def remove_item(order):
@@ -150,5 +148,4 @@ def main():
         else:
             print("  Choix invalide.")
 
-
-    main()
+main()
